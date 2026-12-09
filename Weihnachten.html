@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magische Weihnachtsplätzchen</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Mali:wght@500;700&display=swap');
+
+    :root {
+      --red: #e63946;
+      --red-dark: #b3262f;
+      --green: #2a9d55;
+      --green-dark: #1d7a40;
+      --gold: #ffd166;
+      --gold-dark: #e0ac2b;
+      --blue: #4dc9f6;
+      --bg-pattern: #ffd9dc;
+      --text-dark: #4a2c2a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', 'Mali', cursive, sans-serif; }
+
+    body {
+      background-color: #fff3f3;
+      /* Vichy-Karo in Weihnachtsrot */
+      background-image:
+        linear-gradient(45deg, var(--bg-pattern) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--bg-pattern) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--bg-pattern) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--bg-pattern) 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+      color: var(--text-dark);
+      padding: 2rem 1rem 3rem;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Schneefall ---------- */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .flake {
+      position: absolute; top: -40px; color: #fff; user-select: none;
+      text-shadow: 0 0 3px rgba(74, 44, 42, 0.35);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(calc(100vh + 60px)) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .flake { display: none; } }
+
+    .container { width: 100%; max-width: 840px; position: relative; z-index: 1; }
+
+    /* ---------- Kopf ---------- */
+    .header-card {
+      background: white;
+      border: 5px solid var(--red);
+      border-radius: 30px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 0 var(--red-dark);
+      position: relative;
+    }
+    .header-card::before, .header-card::after {
+      content: "🎄"; position: absolute; top: -22px; font-size: 2.4rem;
+    }
+    .header-card::before { left: 18px; transform: rotate(-12deg); }
+    .header-card::after { content: "⭐"; right: 18px; transform: rotate(12deg); }
+
+    .header-badge {
+      display: inline-block;
+      background: var(--gold);
+      border: 3px solid var(--text-dark);
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      transform: rotate(-3deg);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: var(--red);
+      text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--text-dark);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.3rem;
+    }
+    p.subtitle { font-size: 1.05rem; color: #7a5250; font-weight: 600; }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: 3px solid var(--text-dark);
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--text-dark);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .back-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--text-dark); }
+
+    /* ---------- Karten ---------- */
+    .card {
+      background: white;
+      border: 5px solid var(--red);
+      border-radius: 28px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 0 rgba(179, 38, 47, 0.3);
+    }
+    .card.green { border-color: var(--green); box-shadow: 0 8px 0 rgba(29, 122, 64, 0.3); }
+    .card.gold { border-color: var(--gold-dark); box-shadow: 0 8px 0 rgba(224, 172, 43, 0.35); }
+
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--red);
+      border-bottom: 3px dashed #ffd1d4;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .card.green h2 { color: var(--green-dark); border-bottom-color: #cdeedb; }
+    .card.gold h2 { color: #a8780d; border-bottom-color: #ffecbf; }
+
+    .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+    .form-group label { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 3px solid var(--text-dark);
+      border-radius: 16px;
+      background: #fff9f9;
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      font-weight: 700;
+      outline: none;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+    }
+    input[type="number"]:focus { border-color: var(--red); background: #fff; }
+    .help { font-size: 0.82rem; color: #8a605d; font-weight: 600; margin-top: 0.35rem; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.3rem;
+      background: #fff4f4;
+      border: 3px solid var(--text-dark);
+      padding: 1.2rem;
+      border-radius: 20px;
+    }
+    .stat-item {
+      background: white;
+      border: 2px solid var(--text-dark);
+      border-radius: 15px;
+      padding: 0.8rem;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--text-dark);
+    }
+    .stat-item .label { font-size: 0.8rem; color: #8a605d; font-weight: 700; display: block; margin-bottom: 0.3rem; text-transform: uppercase; }
+    .stat-item .value { font-size: 1.5rem; font-weight: 700; }
+    .stat-item.highlight { background: #e5f6ec; border-color: var(--green-dark); }
+    .stat-item.highlight .value { color: var(--green-dark); }
+
+    .badge {
+      grid-column: 1 / -1;
+      padding: 0.8rem;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--text-dark);
+      box-shadow: 0 4px 0 var(--text-dark);
+      margin-top: 0.5rem;
+    }
+
+    .ingredient-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+    @media (max-width: 600px) { .ingredient-list { grid-template-columns: 1fr; } }
+    .ingredient-item {
+      background: #fdfaf6;
+      border: 3px solid var(--text-dark);
+      padding: 0.75rem 1rem;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+    }
+    .ingredient-item.special { background: #e5f6ec; border-color: var(--green-dark); }
+    .ingredient-item.special strong { color: var(--green-dark); }
+
+    ol.step-list { padding-left: 1.5rem; margin-top: 1rem; }
+    ol.step-list li { margin-bottom: 1rem; line-height: 1.6; font-weight: 500; }
+    ol.step-list li strong { color: var(--red-dark); font-weight: 700; }
+    .card.green ol.step-list li strong { color: var(--green-dark); }
+
+    .note-box {
+      background: #eef8ff;
+      border: 3px solid var(--blue);
+      border-radius: 18px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #195273;
+    }
+    .note-box.warn { background: #fff8e6; border-color: var(--gold-dark); color: #73500a; }
+
+    ul.safety { list-style: none; display: grid; gap: 0.7rem; }
+    ul.safety li {
+      display: flex; gap: 0.8rem; align-items: flex-start;
+      background: #fffaf0; border: 3px solid var(--text-dark); border-radius: 16px;
+      padding: 0.8rem 1rem; font-weight: 600; line-height: 1.45;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+    }
+    ul.safety li span.ico { font-size: 1.5rem; line-height: 1; }
+  </style>
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="container">
+
+  <!-- Kopf -->
+  <div class="header-card">
+    <div class="header-badge">★ FROHE WEIHNACHTEN! ★</div>
+    <h1>Magische Weihnachtsplätzchen</h1>
+    <p class="subtitle">Butterplätzchen zum Ausstechen – mit Kräuterbutter und Dosis-Rechner</p>
+    <a href="index.html" class="back-btn">⬅ Zurück zur Küche</a>
+  </div>
+
+  <!-- 1. Rechner -->
+  <div class="card">
+    <h2>🎯 1. Zutaten abmessen</h2>
+    <div class="grid-inputs">
+      <div class="form-group">
+        <label for="flowerGrams">🌿 Blütenmenge (g)</label>
+        <input type="number" id="flowerGrams" value="1" min="0.1" step="0.1">
+      </div>
+      <div class="form-group">
+        <label for="thcPercent">✨ THC-Gehalt (%)</label>
+        <input type="number" id="thcPercent" value="15" min="1" max="100" step="0.5">
+        <div class="help">Unbekannt? Lieber niedrig ansetzen.</div>
+      </div>
+      <div class="form-group">
+        <label for="cookieCount">🍪 Anzahl Plätzchen</label>
+        <input type="number" id="cookieCount" value="40" min="1" step="1">
+        <div class="help">Nach dem Ausstechen die echte Anzahl eintragen!</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="label">THC in der Butter</span>
+        <span class="value" id="statTotalThc">--</span>
+      </div>
+      <div class="stat-item highlight">
+        <span class="label">Dosis pro Plätzchen</span>
+        <span class="value" id="statDose">--</span>
+      </div>
+      <div class="stat-item">
+        <span class="label">Butter für den Teig</span>
+        <span class="value" id="statButter">--</span>
+      </div>
+      <div id="statBadge" class="badge">--</div>
+    </div>
+  </div>
+
+  <!-- 2. Butter -->
+  <div class="card green">
+    <h2>🧈 2. Kräuterbutter zubereiten</h2>
+    <div class="note-box" id="butterNote">Berechnung läuft…</div>
+    <ol class="step-list" id="butterSteps"></ol>
+  </div>
+
+  <!-- 3. Plätzchen -->
+  <div class="card">
+    <h2>⭐ 3. Butterplätzchen backen</h2>
+    <p style="font-weight: 600; font-size: 0.95rem; color: #7a5250;">
+      Die Mengen passen automatisch zu deiner Plätzchen-Anzahl (5-cm-Förmchen, 4 mm dick):
+    </p>
+    <div class="ingredient-list" id="ingredientList"></div>
+
+    <h2 style="margin-top: 1.8rem;">👩‍🍳 Backanleitung</h2>
+    <ol class="step-list">
+      <li><strong>Teig kneten:</strong> Mehl, Zucker, Vanillezucker und Salz mischen. Die <em>kalte</em> Kräuterbutter in Stücken und das Ei dazugeben und schnell zu einem glatten Teig kneten.</li>
+      <li><strong>Kühlen (1 Stunde):</strong> Den Teig flach drücken, in Folie wickeln und in den Kühlschrank legen.</li>
+      <li><strong>Gleichmäßig ausrollen:</strong> Auf wenig Mehl <strong>genau 4 mm dick</strong> ausrollen – am besten zwischen zwei Holzleisten oder Kochlöffelstielen. Gleiche Dicke = gleiche Dosis!</li>
+      <li><strong>Immer dieselbe Form:</strong> Nur mit <em>einem</em> Ausstecher arbeiten. Reste neu verkneten, bis der ganze Teig aufgebraucht ist.</li>
+      <li><strong>Zählen &amp; eintragen:</strong> Die Plätzchen zählen und oben bei „Anzahl Plätzchen“ eintragen – dann stimmt die Dosis pro Stück.</li>
+      <li><strong>Backen (180 °C, 8–10 Min):</strong> Ober-/Unterhitze, bis die Ränder leicht golden sind.</li>
+      <li><strong>Unverwechselbar verzieren:</strong> Abkühlen lassen und z. B. <strong>nur mit grünem Zuckerguss oder grünen Streuseln</strong> verzieren – so erkennt jeder sofort, welche Plätzchen magisch sind.</li>
+    </ol>
+  </div>
+
+  <!-- 4. Sicherheit -->
+  <div class="card gold">
+    <h2>🎅 4. Wichtig an Weihnachten</h2>
+    <ul class="safety">
+      <li><span class="ico">⏳</span><span><strong>Eins essen, dann 2 Stunden warten.</strong> Die Wirkung kommt spät (1–2 h) und hält 4–8 Stunden. Nicht nachlegen, nur weil nach 30 Minuten noch nichts passiert.</span></li>
+      <li><span class="ico">🔒</span><span><strong>Getrennt aufbewahren und beschriften.</strong> Die Plätzchen sehen aus wie normale – Kinder, Gäste und Haustiere dürfen sie auf keinen Fall erwischen.</span></li>
+      <li><span class="ico">🚗</span><span><strong>Nicht Auto fahren</strong> – auch am nächsten Morgen vorsichtig sein.</span></li>
+      <li><span class="ico">🍷</span><span><strong>Nicht mit Glühwein &amp; Co. mischen.</strong> Alkohol verstärkt die Wirkung stark.</span></li>
+      <li><span class="ico">🔞</span><span><strong>Nur für Erwachsene.</strong> Wer unerfahren ist, startet mit einem halben Plätzchen.</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  // Grundrezept für 40 Plätzchen: 200 g Butter, 300 g Mehl, 100 g Zucker, 1 Ei, 1 Pck. Vanillezucker, 1 Prise Salz
+  const BASE_COUNT = 40;
+  const PER_COOKIE = { butter: 200 / 40, flour: 300 / 40, sugar: 100 / 40, vanilla: 8 / 40, egg: 1 / 40 };
+
+  const $ = id => document.getElementById(id);
+  const flowerInput = $('flowerGrams');
+  const thcInput = $('thcPercent');
+  const countInput = $('cookieCount');
+
+  function fmt(n, d = 0) {
+    return n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function calculate() {
+    const grams = Math.max(0, parseFloat(flowerInput.value) || 0);
+    const thc = Math.max(0, parseFloat(thcInput.value) || 0);
+    const count = Math.max(1, parseInt(countInput.value) || 1);
+
+    // Decarboxylierung (87,7 % Massenverbleib) und realistische Ausbeute in der Butter (78 %)
+    const butterThc = grams * 1000 * (thc / 100) * 0.877 * 0.78;
+    const dose = butterThc / count;
+
+    const butterNeeded = Math.round(count * PER_COOKIE.butter);
+    const minButter = Math.round(grams * 15);
+
+    $('statTotalThc').innerText = `${fmt(butterThc)} mg`;
+    $('statDose').innerText = `${fmt(dose, 1)} mg`;
+    $('statButter').innerText = `${butterNeeded} g`;
+
+    updateBadge(dose);
+    updateButter(grams, butterNeeded, minButter);
+    updateIngredients(count, butterNeeded);
+  }
+
+  function updateBadge(mg) {
+    const b = $('statBadge');
+    let text, bg, color;
+    if (mg <= 0) {
+      text = 'Keine Dosis eingestellt'; bg = '#f0f0f0'; color = '#555';
+    } else if (mg < 5) {
+      text = '❄️ Sanft wie Schneeflocken (unter 5 mg) – ideal für den Weihnachtsabend'; bg = '#dcfce7'; color = '#15803d';
+    } else if (mg <= 10) {
+      text = '🕯️ Gemütlich am Kamin (5 – 10 mg) – spürbar, für Geübte'; bg = '#dbeafe'; color = '#1d4ed8';
+    } else if (mg <= 20) {
+      text = '🔥 Feuriger Glühwein-Effekt (10 – 20 mg) – nur für Erfahrene'; bg = '#ffedd5'; color = '#c2410c';
+    } else {
+      text = '⚠️ Über 20 mg pro Plätzchen – viel zu stark! Mehr Plätzchen backen oder weniger Blüten nehmen.'; bg = '#fee2e2'; color = '#b91c1c';
+    }
+    b.innerText = text; b.style.background = bg; b.style.color = color;
+  }
+
+  function updateButter(grams, butterNeeded, minButter) {
+    const note = $('butterNote');
+    let toInfuse = butterNeeded;
+    if (butterNeeded < minButter) {
+      toInfuse = minButter;
+      note.innerHTML = `⚠️ <strong>Tipp:</strong> Für ${fmt(grams, 1)} g Blüten sind ${butterNeeded} g Butter zu wenig Fett. Koche lieber <strong>${minButter} g Butter</strong> und nimm für den Teig nur die nötigen ${butterNeeded} g. <em>Achtung: Dann landet nur ein Teil des THC in den Plätzchen – die Dosis oben gilt in dem Fall nicht.</em>`;
+      note.className = 'note-box warn';
+    } else {
+      note.innerHTML = `✅ <strong>Perfekt!</strong> ${fmt(grams, 1)} g Blüten auf ${butterNeeded} g Butter – Verhältnis <strong>1 : ${fmt(butterNeeded / Math.max(grams, 0.01), 0)}</strong>. Die ganze Butter wandert in den Teig.`;
+      note.className = 'note-box';
+    }
+    const withLoss = Math.round(toInfuse * 1.1);
+    $('butterSteps').innerHTML = `
+      <li><strong>Im Ofen aktivieren:</strong> ${fmt(grams, 1)} g Blüten grob zerkleinern, auf Backpapier verteilen und bei <strong>110 °C Ober-/Unterhitze 40 Minuten</strong> backen. Ohne diesen Schritt wirkt fast nichts.</li>
+      <li><strong>Butter schmelzen:</strong> <strong>${withLoss} g Butter</strong> (inkl. 10 % Siebverlust) mit einem Schuss Wasser (ca. 100 ml) im Topf oder Wasserbad schmelzen.</li>
+      <li><strong>2–3 Stunden ziehen lassen:</strong> Blüten einrühren und bei <strong>80–90 °C</strong> ganz sanft ziehen lassen. Nicht kochen!</li>
+      <li><strong>Abseihen &amp; kühlen:</strong> Durch ein Tuch gießen, gut ausdrücken und im Kühlschrank fest werden lassen. Das Wasser darunter wegkippen und <strong>${butterNeeded} g</strong> für den Teig abwiegen.</li>
+    `;
+  }
+
+  function updateIngredients(count, butter) {
+    const flour = Math.round(count * PER_COOKIE.flour);
+    const sugar = Math.round(count * PER_COOKIE.sugar);
+    const vanilla = count * PER_COOKIE.vanilla;
+    const eggs = count * PER_COOKIE.egg;
+
+    let eggText;
+    if (eggs < 0.4) eggText = '1 Eigelb';
+    else if (eggs < 0.8) eggText = '1 kleines Ei (Gr. S)';
+    else eggText = `${Math.round(eggs)} Ei${Math.round(eggs) > 1 ? 'er' : ''} (Gr. M)`;
+
+    const packs = vanilla / 8;
+    const packsR = Math.round(packs * 2) / 2;
+    const vanillaText = packs >= 0.75 ? `${fmt(packsR, packsR % 1 ? 1 : 0)} Pck. (${fmt(vanilla)} g)` : `${fmt(vanilla)} g`;
+
+    $('ingredientList').innerHTML = `
+      <div class="ingredient-item special"><span>🧈 Kräuterbutter (kalt):</span><strong>${butter} g</strong></div>
+      <div class="ingredient-item"><span>🌾 Mehl (Type 405):</span><strong>${flour} g</strong></div>
+      <div class="ingredient-item"><span>🍚 Zucker:</span><strong>${sugar} g</strong></div>
+      <div class="ingredient-item"><span>🥚 Ei:</span><strong>${eggText}</strong></div>
+      <div class="ingredient-item"><span>🌼 Vanillezucker:</span><strong>${vanillaText}</strong></div>
+      <div class="ingredient-item"><span>🧂 Salz:</span><strong>1 Prise</strong></div>
+      <div class="ingredient-item"><span>🍋 Zuckerguss:</span><strong>${Math.round(count * 2.5)} g Puderzucker + Zitronensaft</strong></div>
+      <div class="ingredient-item"><span>💚 Grüne Streusel/Lebensmittelfarbe:</span><strong>zum Kennzeichnen</strong></div>
+    `;
+  }
+
+  // Schneeflocken
+  (function snow() {
+    const wrap = $('snow');
+    const flakes = ['❄', '❅', '❆', '•'];
+    const n = window.innerWidth < 600 ? 18 : 32;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const size = 10 + Math.random() * 18;
+      const dur = 9 + Math.random() * 14;
+      html += `<span class="flake" style="left:${Math.random() * 100}%;font-size:${size}px;opacity:${0.5 + Math.random() * 0.5};animation-duration:${dur}s;animation-delay:${-Math.random() * dur}s">${flakes[i % flakes.length]}</span>`;
+    }
+    wrap.innerHTML = html;
+  })();
+
+  [flowerInput, thcInput, countInput].forEach(el => el.addEventListener('input', calculate));
+  calculate();
+</script>
+
+</body>
+</html>
