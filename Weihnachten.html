@@ -274,6 +274,9 @@
       </div>
       <div id="statBadge" class="badge">--</div>
     </div>
+    <div style="text-align:center;">
+      <a id="labelLink" href="Etikett.html" class="back-btn" style="background: var(--red);">🏷️ Etikett für die Dose drucken</a>
+    </div>
   </div>
 
   <!-- 2. Butter -->
@@ -346,6 +349,7 @@
     $('statTotalThc').innerText = `${fmt(butterThc)} mg`;
     $('statDose').innerText = `${fmt(dose, 1)} mg`;
     $('statButter').innerText = `${butterNeeded} g`;
+    $('labelLink').href = `Etikett.html?dose=${dose.toFixed(1)}&count=${count}`;
 
     updateBadge(dose);
     updateButter(grams, butterNeeded, minButter);
